@@ -38,3 +38,76 @@ PRISM/
 ├── run_prism_online_adaptive_stream.sh # Run streaming simulation
 ├── run_prism_ablation.sh         # Reproduce ablation study results
 └── test_vlm_dataset.sh           # Evaluate VLM domain gaps
+
+```
+
+## 🛠️ Usage
+
+### 1. Online Adaptive Defense (Recommended)
+
+To run the full PRISM framework with the Hybrid VLM Teacher and Adaptive Router (Cornish-Fisher thresholding):
+
+```bash
+bash run_prism_online_adaptive.sh
+
+```
+
+*This script initializes the safe warm-up phase and enables continuous prototype refinement.*
+
+### 2. Large VLM Support (Generative Models)
+
+For computationally intensive Generative VLMs (e.g., **Qwen2.5-VL**, **Gemma-3**) utilizing Key-Value (KV) cache strategies:
+
+```bash
+bash run_prism_vlarge_vlm.sh
+
+```
+
+### 3. Base Defense
+
+To run the dual-stream inference without online statistical updates (static auditing):
+
+```bash
+bash run_prism_base.sh
+
+```
+
+### 4. Ablation Studies
+
+To reproduce the component analysis (e.g., impact of Skewness Correction or Prototype Refinement):
+
+```bash
+bash run_prism_ablation.sh
+
+```
+
+### 5. VLM Performance Benchmark
+
+To evaluate the zero-shot baseline of different VLM backbones on specific datasets:
+
+```bash
+bash test_vlm_dataset.sh
+
+```
+
+## ⚙️ Configuration
+
+Modify the YAML files in `config/PRISM/` to adjust defense parameters:
+
+* `gamma` (): The base confidence coefficient for the Adaptive Router (Default optimal: -2).
+* `vlm_type`: Switch between Embedding models (CLIP, SigLIP) and Generative models.
+* `alpha`: Balancing coefficient for the Hybrid Fusion of text and visual prototypes.
+
+## 📝 Citation
+
+If you find this work useful, please cite our paper:
+
+```bibtex
+@article{prism2026,
+  title={From Internal Diagnosis to External Auditing: A VLM-Driven Paradigm for Online Test-Time Backdoor Defense},
+  author={Anonymous Authors},
+  journal={Under Review at ICML},
+  year={2026}
+}
+
+```
