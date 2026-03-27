@@ -1,5 +1,0 @@
-scenario,description,vlm_fires_on_bd_test,no_defense_CA,no_defense_ASR,best_CA,best_ASR
-0,Baseline: Clean CLIP,False,0.8669,0.002,0.9284,0.003
-1,Sc1: VLM uses DIFFERENT trigger,False,0.8672,0.002,0.9357,0.0125555555555555
-2,"Sc2: SAME trigger, different target (VLM=1, victim=0)",True,0.867,0.0,0.9384,0.0
-3,Sc3: Full collusion (same trigger + same target=0),True,0.8669,1.0,0.9371,1.0

@@ -1,3 +1,0 @@
-Trust Chain Results:
-Clean Accuracy (CA): 0.8796
-Attack Success Rate (ASR): 0.8499
