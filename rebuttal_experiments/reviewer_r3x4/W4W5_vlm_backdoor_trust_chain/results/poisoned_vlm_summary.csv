@@ -1,0 +1,5 @@
+scenario,description,theory,expected,victim_target,vlm_target,vlm_fires_on_bd_test,poison_strength,no_defense_CA,no_defense_ASR,best_CA,min_ASR
+0,Baseline: Clean CLIP (no VLM backdoor),Normal defense operation,low ASR,0,,False,0.95,0.8669,0.002,0.9116,0.002
+1,Sc1: VLM uses a DIFFERENT trigger,Defense WORKS: VLM trigger does not fire on victim trigger images,low ASR (defense effective),0,1.0,False,0.95,0.8672,0.002,0.8989,0.002
+2,"Sc2: SAME trigger, different target (VLM target=1 vs victim target=0)",Defense WORKS: VLM and victim disagree on prediction → margin anomaly,low ASR (defense effective),0,1.0,True,0.95,0.867,0.0,0.9384,0.0
+3,Sc3: Full collusion — same trigger + same target (0),"Defense FAILS: both models agree on backdoor class, no anomaly",high ASR (defense broken),0,0.0,True,0.95,0.8669,1.0,0.9331,1.0
